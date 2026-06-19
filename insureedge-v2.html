@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>InsureEdge – Compare & Buy Insurance Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --orange:#2a7f62;
+  --orange-dk:#1e6b51;
+  --orange-lt:#e8f5f0;
+  --blue:#1a3a5c;
+  --blue-md:#2255a4;
+  --blue-lt:#e8f0f7;
+  --green:#2a7f62;
+  --green-lt:#e8f5f0;
+  --ink:#111827;
+  --slate:#374151;
+  --muted:#6b7280;
+  --border:#dce6ef;
+  --bg:#f4f8fb;
+  --white:#ffffff;
+}
+body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--white);line-height:1.5;font-size:15px}
+
+/* ── TOP BAR ── */
+.topbar{background:#1a3a5c;color:rgba(255,255,255,0.85);font-size:12px;padding:6px 4vw;display:flex;justify-content:space-between;align-items:center}
+.topbar a{color:rgba(255,255,255,0.85);text-decoration:none}
+.topbar a:hover{color:#fff}
+.topbar-left{display:flex;gap:1.5rem}
+.topbar-right{display:flex;gap:1.5rem;align-items:center}
+.topbar-phone{font-weight:700;color:#fff}
+
+/* ── NAV ── */
+nav{background:var(--white);border-bottom:2px solid var(--border);position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.nav-inner{display:flex;align-items:center;padding:0 4vw;height:64px;gap:0}
+.nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none;margin-right:2rem;flex-shrink:0}
+.logo-icon{width:36px;height:36px;background:var(--orange);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px}
+.logo-text{font-size:1.3rem;font-weight:800;color:var(--blue)}.logo-text span{color:var(--orange)}
+.nav-menu{display:flex;align-items:center;flex:1;height:100%}
+.nav-item{position:relative;height:100%;display:flex;align-items:center}
+.nav-item > a,.nav-item > button{
+  display:flex;align-items:center;gap:4px;padding:0 14px;
+  height:100%;font-size:13.5px;font-weight:600;color:var(--slate);
+  text-decoration:none;background:none;border:none;cursor:pointer;
+  font-family:'Inter',sans-serif;transition:color 0.15s;white-space:nowrap;
+  border-bottom:3px solid transparent;margin-bottom:-2px;
+}
+.nav-item > a:hover,.nav-item > button:hover{color:var(--orange);border-bottom-color:var(--orange)}
+.nav-item > a.active{color:var(--orange);border-bottom-color:var(--orange)}
+.chevron{font-size:10px;transition:transform 0.2s}
+.nav-item:hover .chevron{transform:rotate(180deg)}
+.dropdown{
+  display:none;position:absolute;top:100%;left:0;
+  background:var(--white);border:1px solid var(--border);
+  border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,0.12);
+  padding:8px 0;min-width:220px;z-index:300;
+}
+.nav-item:hover .dropdown{display:block}
+.dropdown a{display:flex;align-items:center;gap:10px;padding:10px 18px;font-size:13px;font-weight:500;color:var(--slate);text-decoration:none;transition:background 0.15s}
+.dropdown a:hover{background:var(--orange-lt);color:var(--orange)}
+.dropdown-icon{font-size:18px;width:24px;text-align:center}
+.nav-spacer{flex:1}
+.nav-actions{display:flex;gap:8px;align-items:center}
+.btn-login{padding:7px 16px;border:1.5px solid var(--blue);border-radius:6px;font-size:13px;font-weight:700;color:var(--blue);background:transparent;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s}
+.btn-login:hover{background:var(--blue-lt)}
+.btn-quote{padding:8px 18px;border:none;border-radius:6px;font-size:13px;font-weight:700;color:#fff;background:var(--orange);cursor:pointer;font-family:'Inter',sans-serif;transition:background 0.2s}
+.btn-quote:hover{background:var(--orange-dk)}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,#1a3a5c 0%,#1e5480 55%,#145c42 100%);padding:40px 4vw 0;overflow:hidden}
+.hero-inner{display:grid;grid-template-columns:1fr 420px;gap:3rem;align-items:end;max-width:1200px;margin:0 auto}
+.hero-left{padding-bottom:2.5rem}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(42,127,98,0.35);color:#b8f0df;font-size:11.5px;font-weight:600;padding:5px 12px;border-radius:20px;margin-bottom:1.2rem;letter-spacing:0.03em}
+.hero h1{font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:800;color:#fff;line-height:1.15;margin-bottom:1rem;letter-spacing:-0.02em}
+.hero h1 span{color:#7dd8b5}
+.hero-sub{color:rgba(255,255,255,0.82);font-size:15px;max-width:480px;margin-bottom:2rem;line-height:1.7}
+.hero-trust{display:flex;gap:1.5rem;flex-wrap:wrap}
+.trust-pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.9);padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600}
+.trust-pill-icon{font-size:14px}
+.hero-img-wrap{display:flex;align-items:flex-end;justify-content:center}
+.hero-img-placeholder{width:320px;height:260px;background:rgba(255,255,255,0.1);border-radius:20px 20px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:rgba(255,255,255,0.6);gap:8px;font-size:13px}
+.hero-img-placeholder .big-icon{font-size:64px}
+
+/* ── PRODUCT CARDS ── */
+.products-band{background:var(--white);border-bottom:1px solid var(--border);padding:0 4vw}
+.products-inner{max-width:1200px;margin:0 auto;display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.products-inner::-webkit-scrollbar{display:none}
+.prod-card{
+  flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:16px 20px;cursor:pointer;border-bottom:3px solid transparent;
+  transition:all 0.2s;text-decoration:none;min-width:100px;
+}
+.prod-card:hover,.prod-card.active{border-bottom-color:var(--orange)}
+.prod-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;transition:transform 0.2s}
+.prod-card:hover .prod-icon,.prod-card.active .prod-icon{transform:scale(1.1)}
+.prod-card.active .prod-label{color:var(--orange);font-weight:700}
+.prod-label{font-size:12px;font-weight:600;color:var(--slate);text-align:center;white-space:nowrap}
+
+/* icon bg colors */
+.ic-health{background:#fff0f0}.ic-life{background:#f0f4ff}.ic-term{background:#f0fff4}
+.ic-motor{background:#fffbf0}.ic-travel{background:#f5f0ff}.ic-senior{background:#fff0f9}
+.ic-business{background:#f0fbff}.ic-home{background:#f0fff8}
+
+/* ── COMPARE WIDGET ── */
+.compare-section{background:var(--bg);padding:40px 4vw}
+.compare-inner{max-width:1200px;margin:0 auto}
+.compare-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.compare-header h2{font-size:1.5rem;font-weight:800;color:var(--ink)}
+.compare-header p{color:var(--muted);font-size:13px;margin-top:2px}
+.compare-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.compare-card{
+  background:var(--white);border:1.5px solid var(--border);border-radius:14px;
+  padding:24px 20px;cursor:pointer;transition:all 0.2s;
+}
+.compare-card:hover{border-color:var(--orange);box-shadow:0 4px 20px rgba(242,101,34,0.12);transform:translateY(-2px)}
+.cc-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:14px}
+.compare-card h3{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.compare-card p{font-size:12.5px;color:var(--muted);line-height:1.5;margin-bottom:14px}
+.cc-plans{font-size:11px;font-weight:700;color:var(--blue);background:var(--blue-lt);padding:3px 8px;border-radius:10px;display:inline-block;margin-bottom:14px}
+.cc-btn{width:100%;padding:9px;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;background:var(--orange);color:#fff;transition:background 0.2s}
+.cc-btn:hover{background:var(--orange-dk)}
+
+/* ── QUICK QUOTE FORM ── */
+.quote-section{background:var(--white);padding:50px 4vw;border-top:1px solid var(--border)}
+.quote-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 480px;gap:4rem;align-items:start}
+.quote-left h2{font-size:1.6rem;font-weight:800;color:var(--ink);margin-bottom:8px}
+.quote-left p{color:var(--muted);font-size:14px;margin-bottom:1.5rem;line-height:1.6}
+.quote-feature{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.qf-icon{width:32px;height:32px;background:var(--green-lt);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.qf-text h4{font-size:13.5px;font-weight:700;color:var(--ink)}
+.qf-text p{font-size:12px;color:var(--muted)}
+.quote-form-box{background:var(--white);border:1.5px solid var(--border);border-radius:16px;padding:28px;box-shadow:0 4px 24px rgba(0,0,0,0.07)}
+.form-title{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:4px}
+.form-sub{font-size:12px;color:var(--muted);margin-bottom:20px}
+.tab-row{display:flex;background:var(--bg);border-radius:8px;padding:3px;margin-bottom:18px}
+.tab-btn{flex:1;padding:7px 4px;border:none;border-radius:6px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;color:var(--muted);background:transparent;transition:all 0.2s}
+.tab-btn.active{background:var(--white);color:var(--orange);box-shadow:0 1px 4px rgba(0,0,0,0.1)}
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:12px;font-weight:600;color:var(--slate);margin-bottom:5px}
+.fg input,.fg select{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;font-family:'Inter',sans-serif;color:var(--ink);transition:border-color 0.2s;appearance:none;background:var(--white)}
+.fg input:focus,.fg select:focus{outline:none;border-color:var(--orange)}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.submit-btn{width:100%;padding:12px;border:none;border-radius:8px;background:var(--orange);color:#fff;font-size:14px;font-weight:800;cursor:pointer;font-family:'Inter',sans-serif;transition:background 0.2s;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:6px}
+.submit-btn:hover{background:var(--orange-dk)}
+.form-note{font-size:11px;color:#9ca3af;text-align:center;margin-top:10px}
+
+/* ── STATS BAND ── */
+.stats-band{background:#1a3a5c;padding:32px 4vw}
+.stats-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0;text-align:center}
+.stat-item{padding:0 16px;border-right:1px solid rgba(255,255,255,0.15)}
+.stat-item:last-child{border-right:none}
+.stat-number{font-size:2rem;font-weight:800;color:#fff;line-height:1}
+.stat-number span{color:#7dd8b5}
+.stat-desc{font-size:12px;color:rgba(255,255,255,0.72);margin-top:4px}
+
+/* ── HOW IT WORKS ── */
+.how-section{background:var(--bg);padding:56px 4vw}
+.section-label{font-size:11.5px;font-weight:700;color:var(--orange);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px}
+.section-h2{font-size:1.6rem;font-weight:800;color:var(--ink);margin-bottom:6px}
+.section-p{color:var(--muted);font-size:14px;margin-bottom:36px;max-width:480px}
+.how-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
+.how-steps::before{content:'';position:absolute;top:32px;left:calc(12.5% + 16px);right:calc(12.5% + 16px);height:2px;background:repeating-linear-gradient(90deg,var(--orange) 0,var(--orange) 6px,transparent 6px,transparent 14px);z-index:0}
+.step-card{background:var(--white);border:1.5px solid var(--border);border-radius:14px;padding:24px 20px;text-align:center;position:relative;z-index:1}
+.step-num{width:44px;height:44px;background:var(--orange);border-radius:50%;color:#fff;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.step-icon{font-size:28px;margin-bottom:10px}
+.step-card h3{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.step-card p{font-size:12.5px;color:var(--muted);line-height:1.5}
+
+/* ── INSURERS ── */
+.insurers-section{background:var(--white);padding:48px 4vw;border-top:1px solid var(--border)}
+.insurers-grid{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;justify-content:center}
+.insurer-chip{
+  padding:10px 20px;border:1.5px solid var(--border);border-radius:30px;
+  font-size:13px;font-weight:700;color:var(--slate);background:var(--white);
+  transition:all 0.2s;cursor:default;display:flex;align-items:center;gap:8px;
+}
+.insurer-chip:hover{border-color:var(--orange);color:var(--orange);background:var(--orange-lt)}
+.insurer-dot{width:8px;height:8px;border-radius:50%;background:var(--orange)}
+
+/* ── TESTIMONIALS ── */
+.reviews-section{background:var(--bg);padding:56px 4vw}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.review-card{background:var(--white);border:1.5px solid var(--border);border-radius:14px;padding:22px}
+.review-stars{color:#f59e0b;font-size:13px;margin-bottom:10px}
+.review-text{font-size:13.5px;color:var(--slate);line-height:1.65;margin-bottom:14px;font-style:italic}
+.reviewer{display:flex;align-items:center;gap:10px}
+.reviewer-avatar{width:36px;height:36px;border-radius:50%;background:var(--blue-lt);color:var(--blue);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.reviewer-name{font-size:13px;font-weight:700}
+.reviewer-plan{font-size:11.5px;color:var(--muted)}
+.verified{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--green);font-weight:600;margin-top:4px}
+
+/* ── CTA BAND ── */
+.cta-band{background:linear-gradient(135deg,#1a3a5c 0%,#2a7f62 100%);padding:48px 4vw;text-align:center}
+.cta-band h2{font-size:2rem;font-weight:800;color:#fff;margin-bottom:10px}
+.cta-band p{color:rgba(255,255,255,0.88);font-size:15px;margin-bottom:28px}
+.cta-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-white{padding:12px 28px;border:none;border-radius:8px;background:#fff;color:#2a7f62;font-size:14px;font-weight:800;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s}
+.btn-white:hover{background:#e8f5f0}
+.btn-outline-white{padding:12px 28px;border:2px solid rgba(255,255,255,0.7);border-radius:8px;background:transparent;color:#fff;font-size:14px;font-weight:800;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s}
+.btn-outline-white:hover{background:rgba(255,255,255,0.12)}
+
+/* ── FOOTER ── */
+footer{background:#0f2234;color:rgba(255,255,255,0.7);padding:48px 4vw 24px}
+.footer-top{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:3rem;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,0.1)}
+.footer-brand .logo-text{color:#fff;font-size:1.1rem}
+.footer-desc{font-size:13px;line-height:1.7;max-width:260px;margin-top:10px;margin-bottom:16px}
+.footer-contact a{display:flex;align-items:center;gap:7px;color:rgba(255,255,255,0.7);text-decoration:none;font-size:13px;margin-bottom:8px;transition:color 0.2s}
+.footer-contact a:hover{color:#fff}
+.footer-col h4{color:#fff;font-size:12px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;margin-bottom:14px}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:8px}
+.footer-col a{color:rgba(255,255,255,0.65);text-decoration:none;font-size:13px;transition:color 0.2s}
+.footer-col a:hover{color:#fff}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:20px;font-size:12px;color:rgba(255,255,255,0.4);flex-wrap:wrap;gap:8px}
+.footer-badges{display:flex;gap:8px}
+.badge{background:rgba(255,255,255,0.08);border-radius:6px;padding:4px 10px;font-size:11px;color:rgba(255,255,255,0.6)}
+
+/* ── MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,0.5);backdrop-filter:blur(3px);align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:16px;padding:0;width:100%;max-width:400px;margin:1rem;box-shadow:0 20px 60px rgba(0,0,0,0.2);overflow:hidden;animation:popIn 0.25s ease}
+@keyframes popIn{from{opacity:0;transform:scale(0.94)}to{opacity:1;transform:scale(1)}}
+.modal-head{background:#1a3a5c;padding:24px 28px;position:relative}
+.modal-head h2{color:#fff;font-size:1.2rem;font-weight:800}
+.modal-head p{color:rgba(255,255,255,0.78);font-size:13px;margin-top:3px}
+.modal-close-btn{position:absolute;top:16px;right:16px;background:rgba(255,255,255,0.15);border:none;border-radius:50%;width:30px;height:30px;color:#fff;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s}
+.modal-close-btn:hover{background:rgba(255,255,255,0.25)}
+.modal-body{padding:24px 28px}
+.modal-tabs{display:flex;background:var(--bg);border-radius:8px;padding:3px;margin-bottom:18px}
+.modal-tab{flex:1;padding:8px;border:none;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;color:var(--muted);background:transparent;transition:all 0.2s}
+.modal-tab.active{background:#fff;color:var(--blue);box-shadow:0 1px 4px rgba(0,0,0,0.1)}
+.login-panel,.register-panel{display:none}
+.login-panel.active,.register-panel.active{display:block}
+.modal-link{font-size:12px;color:var(--blue);text-decoration:none;display:block;text-align:right;margin-top:-8px;margin-bottom:14px}
+.modal-submit{width:100%;padding:11px;border:none;border-radius:8px;background:var(--orange);color:#fff;font-size:14px;font-weight:800;cursor:pointer;font-family:'Inter',sans-serif;transition:background 0.2s}
+.modal-submit:hover{background:var(--orange-dk)}
+.modal-note{font-size:11px;color:#9ca3af;text-align:center;margin-top:10px}
+.modal-success{display:none;text-align:center;padding:20px 0}
+.modal-success .big-check{font-size:48px;margin-bottom:10px}
+.modal-success h3{font-weight:800;color:var(--ink);margin-bottom:6px}
+.modal-success p{font-size:13px;color:var(--muted)}
+
+/* ── QUOTE SUCCESS ── */
+.form-success{display:none;text-align:center;padding:20px 0}
+.form-success .icon{font-size:42px;margin-bottom:10px}
+.form-success h3{font-weight:800;font-size:16px;color:var(--ink);margin-bottom:6px}
+.form-success p{font-size:13px;color:var(--muted)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .compare-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-inner{grid-template-columns:repeat(2,1fr);gap:24px}
+  .stat-item{border-right:none;border-bottom:1px solid rgba(255,255,255,0.15);padding-bottom:16px}
+  .stat-item:nth-child(even){border-right:none}
+  .how-steps{grid-template-columns:repeat(2,1fr)}
+  .how-steps::before{display:none}
+  .footer-top{grid-template-columns:1fr 1fr;gap:2rem}
+  .quote-inner{grid-template-columns:1fr;gap:2rem}
+}
+@media(max-width:768px){
+  .topbar{display:none}
+  .hero-inner{grid-template-columns:1fr}
+  .hero-img-wrap{display:none}
+  .compare-grid{grid-template-columns:1fr}
+  .reviews-grid{grid-template-columns:1fr}
+  .nav-menu{display:none}
+  .nav-inner{justify-content:space-between}
+}
+@media(max-width:600px){
+  .stats-inner{grid-template-columns:1fr 1fr}
+  .how-steps{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span>📍 India's #1 Insurance Marketplace</span>
+    <a href="#">Renew Policy</a>
+    <a href="#">Claim Support</a>
+  </div>
+  <div class="topbar-right">
+    <a href="#">Help & Support</a>
+    <a href="tel:8446191033" class="topbar-phone">📞 844-619-1033</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">
+      <div class="logo-icon">IE</div>
+      <div class="logo-text">Insure<span>Edge</span></div>
+    </a>
+    <div class="nav-menu">
+      <div class="nav-item">
+        <button>Health Insurance <span class="chevron">▾</span></button>
+        <div class="dropdown">
+          <a href="#"><span class="dropdown-icon">👨‍👩‍👧</span> Family Health Plan</a>
+          <a href="#"><span class="dropdown-icon">🧑</span> Individual Health Plan</a>
+          <a href="#"><span class="dropdown-icon">👴</span> Senior Citizen Plan</a>
+          <a href="#"><span class="dropdown-icon">🏥</span> Critical Illness Cover</a>
+          <a href="#"><span class="dropdown-icon">💊</span> Top-Up Plans</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <button>Life Insurance <span class="chevron">▾</span></button>
+        <div class="dropdown">
+          <a href="#"><span class="dropdown-icon">🛡️</span> Term Life Insurance</a>
+          <a href="#"><span class="dropdown-icon">🌱</span> Whole Life Insurance</a>
+          <a href="#"><span class="dropdown-icon">💰</span> Endowment Plans</a>
+          <a href="#"><span class="dropdown-icon">📈</span> ULIPs</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#">Medicare</a>
+      </div>
+      <div class="nav-item">
+        <button>More <span class="chevron">▾</span></button>
+        <div class="dropdown">
+          <a href="#"><span class="dropdown-icon">✈️</span> Travel Insurance</a>
+          <a href="#"><span class="dropdown-icon">🏠</span> Home Insurance</a>
+          <a href="#"><span class="dropdown-icon">💼</span> Business Insurance</a>
+          <a href="#"><span class="dropdown-icon">🚗</span> Motor Insurance</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#">Compare Plans</a>
+      </div>
+      <div class="nav-item">
+        <a href="#">Claim</a>
+      </div>
+    </div>
+    <div class="nav-spacer"></div>
+    <div class="nav-actions">
+      <button class="btn-login" onclick="openModal()">Login / Register</button>
+      <button class="btn-quote" onclick="document.getElementById('qform').scrollIntoView({behavior:'smooth'})">Get Free Quote</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge">⭐ Rated #1 Insurance Aggregator 2024</div>
+      <h1>Compare & Buy the <span>Best Insurance</span> Plans Online</h1>
+      <p class="hero-sub">50+ insurers. 1 crore+ happy customers. Save up to 40% on premiums — find the right plan in minutes, not days.</p>
+      <div class="hero-trust">
+        <div class="trust-pill"><span class="trust-pill-icon">✅</span> 100% Free Comparison</div>
+        <div class="trust-pill"><span class="trust-pill-icon">🔒</span> No Spam Calls</div>
+        <div class="trust-pill"><span class="trust-pill-icon">⚡</span> Instant Quotes</div>
+        <div class="trust-pill"><span class="trust-pill-icon">🏅</span> Licensed Brokers</div>
+      </div>
+    </div>
+    <div class="hero-img-wrap">
+      <div class="hero-img-placeholder">
+        <div class="big-icon">🛡️</div>
+        <span>Your Family Protected</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT TABS -->
+<div class="products-band">
+  <div class="products-inner">
+    <a href="#" class="prod-card active">
+      <div class="prod-icon ic-health">❤️‍🩹</div>
+      <div class="prod-label">Health</div>
+    </a>
+    <a href="#" class="prod-card">
+      <div class="prod-icon ic-life">🛡️</div>
+      <div class="prod-label">Term Life</div>
+    </a>
+    <a href="#" class="prod-card">
+      <div class="prod-icon ic-term">💰</div>
+      <div class="prod-label">Investment</div>
+    </a>
+    <a href="#" class="prod-card">
+      <div class="prod-icon ic-motor">🚗</div>
+      <div class="prod-label">Motor</div>
+    </a>
+    <a href="#" class="prod-card">
+      <div class="prod-icon ic-travel">✈️</div>
+      <div class="prod-label">Travel</div>
+    </a>
+    <a href="#" class="prod-card">
+      <div class="prod-icon ic-senior">👴</div>
+      <div class="prod-label">Senior</div>
+    </a>
+    <a href="#" class="prod-card">
+      <div class="prod-icon ic-business">💼</div>
+      <div class="prod-label">Business</div>
+    </a>
+    <a href="#" class="prod-card">
+      <div class="prod-icon ic-home">🏠</div>
+      <div class="prod-label">Home</div>
+    </a>
+  </div>
+</div>
+
+<!-- COMPARE CARDS -->
+<section class="compare-section">
+  <div class="compare-inner">
+    <div class="compare-header">
+      <div>
+        <h2>Compare Top Insurance Plans</h2>
+        <p>Side-by-side comparison from 50+ insurers. Free, fast, unbiased.</p>
+      </div>
+      <a href="#" style="font-size:13px;font-weight:700;color:var(--orange);text-decoration:none">View All →</a>
+    </div>
+    <div class="compare-grid">
+      <div class="compare-card" onclick="document.getElementById('qform').scrollIntoView({behavior:'smooth'})">
+        <div class="cc-icon ic-health">❤️‍🩹</div>
+        <h3>Health Insurance</h3>
+        <p>Cashless hospitalization at 10,000+ hospitals. No claim bonus up to 100%.</p>
+        <span class="cc-plans">42 Plans Available</span><br/>
+        <button class="cc-btn">Compare Health Plans</button>
+      </div>
+      <div class="compare-card" onclick="document.getElementById('qform').scrollIntoView({behavior:'smooth'})">
+        <div class="cc-icon ic-life">🛡️</div>
+        <h3>Term Life Insurance</h3>
+        <p>Cover up to ₹5 Crore at just ₹490/month. Pure protection for your family.</p>
+        <span class="cc-plans">28 Plans Available</span><br/>
+        <button class="cc-btn">Compare Term Plans</button>
+      </div>
+      <div class="compare-card" onclick="document.getElementById('qform').scrollIntoView({behavior:'smooth'})">
+        <div class="cc-icon ic-senior">👴</div>
+        <h3>Senior Citizen Plans</h3>
+        <p>Specialized plans for ages 60–85. Pre-existing disease coverage with shorter waiting.</p>
+        <span class="cc-plans">19 Plans Available</span><br/>
+        <button class="cc-btn">Compare Senior Plans</button>
+      </div>
+      <div class="compare-card" onclick="document.getElementById('qform').scrollIntoView({behavior:'smooth'})">
+        <div class="cc-icon ic-term">💰</div>
+        <h3>Investment + Insurance</h3>
+        <p>ULIPs and endowment plans that grow wealth while keeping your family protected.</p>
+        <span class="cc-plans">35 Plans Available</span><br/>
+        <button class="cc-btn">Compare ULIP Plans</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-number">1<span>Cr+</span></div>
+      <div class="stat-desc">Policies Sold</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">50<span>+</span></div>
+      <div class="stat-desc">Insurance Partners</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">₹<span>40%</span></div>
+      <div class="stat-desc">Avg. Premium Saved</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">98<span>%</span></div>
+      <div class="stat-desc">Claim Settlement Rate</div>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK QUOTE FORM -->
+<section class="quote-section" id="qform">
+  <div class="quote-inner">
+    <div class="quote-left">
+      <div class="section-label">Free Quote in 60 Seconds</div>
+      <h2>Find the right plan for your needs</h2>
+      <p>Answer 5 quick questions and compare personalized quotes from 50+ insurers side-by-side — with zero spam calls.</p>
+      <div class="quote-feature">
+        <div class="qf-icon">✅</div>
+        <div class="qf-text"><h4>No broker bias</h4><p>We compare all carriers fairly — not just the ones paying us more.</p></div>
+      </div>
+      <div class="quote-feature">
+        <div class="qf-icon">⚡</div>
+        <div class="qf-text"><h4>Instant results</h4><p>See real premiums from top insurers in under a minute.</p></div>
+      </div>
+      <div class="quote-feature">
+        <div class="qf-icon">🛡️</div>
+        <div class="qf-text"><h4>Licensed advisors on standby</h4><p>Optional expert help if you want it — never pushy.</p></div>
+      </div>
+      <div class="quote-feature">
+        <div class="qf-icon">🔒</div>
+        <div class="qf-text"><h4>Your data is private</h4><p>We never sell your information or share it without consent.</p></div>
+      </div>
+    </div>
+    <div class="quote-form-box">
+      <div class="form-title">Get Your Free Quote</div>
+      <div class="form-sub">Takes under 2 minutes. No commitment required.</div>
+      <div id="quote-form-body">
+        <div class="tab-row">
+          <button class="tab-btn active" onclick="selectTab(this)">Health</button>
+          <button class="tab-btn" onclick="selectTab(this)">Term Life</button>
+          <button class="tab-btn" onclick="selectTab(this)">Medicare</button>
+          <button class="tab-btn" onclick="selectTab(this)">Other</button>
+        </div>
+        <div class="fg-row">
+          <div class="fg"><label>First Name</label><input type="text" placeholder="Jane"/></div>
+          <div class="fg"><label>Last Name</label><input type="text" placeholder="Smith" id="q-lname"/></div>
+        </div>
+        <div class="fg"><label>Mobile Number</label><input type="tel" placeholder="(844) 619-1033" id="q-phone"/></div>
+        <div class="fg"><label>Email Address</label><input type="email" placeholder="jane@email.com" id="q-email"/></div>
+        <div class="fg-row">
+          <div class="fg">
+            <label>Date of Birth</label>
+            <input type="text" placeholder="MM/DD/YYYY" id="q-dob"/>
+          </div>
+          <div class="fg">
+            <label>City / ZIP</label>
+            <input type="text" placeholder="New York / 10001" id="q-city"/>
+          </div>
+        </div>
+        <div class="fg">
+          <label>Sum Insured / Coverage</label>
+          <select id="q-sum">
+            <option>$100,000</option>
+            <option selected>$500,000</option>
+            <option>$1,000,000</option>
+            <option>$2,000,000+</option>
+          </select>
+        </div>
+        <button class="submit-btn" onclick="submitQuote()">View Matching Plans &nbsp;→</button>
+        <p class="form-note">🔒 Your data is 100% secure. We never spam.</p>
+      </div>
+      <div class="form-success" id="form-success">
+        <div class="icon">🎉</div>
+        <h3>Great! Your quotes are ready.</h3>
+        <p>A licensed InsureEdge advisor will call you within <strong>30 minutes</strong> with personalized plan options.<br/><br/>📞 <a href="tel:8446191033" style="color:var(--orange);font-weight:700">844-619-1033</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-label">Simple Process</div>
+    <h2 class="section-h2">Buy insurance in 4 easy steps</h2>
+    <p class="section-p">No paperwork, no agent visits, no hidden fees. Done entirely online.</p>
+    <div class="how-steps">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-icon">📋</div>
+        <h3>Fill a Short Form</h3>
+        <p>Share basic details about yourself and what you need covered. Takes under 2 minutes.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-icon">⚖️</div>
+        <h3>Compare Plans</h3>
+        <p>See side-by-side quotes from 50+ insurers, ranked by coverage, price, and claim record.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-icon">✅</div>
+        <h3>Choose Your Plan</h3>
+        <p>Pick the plan that fits your budget and coverage needs. Speak to an advisor if you need help.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-icon">🎉</div>
+        <h3>Get Instant Policy</h3>
+        <p>Pay securely online and receive your policy document by email within minutes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSURER PARTNERS -->
+<section class="insurers-section">
+  <div style="max-width:1200px;margin:0 auto;text-align:center">
+    <div class="section-label">Our Partners</div>
+    <h2 class="section-h2">Trusted by 50+ leading insurers</h2>
+    <div class="insurers-grid">
+      <div class="insurer-chip"><span class="insurer-dot"></span>UnitedHealth Group</div>
+      <div class="insurer-chip"><span class="insurer-dot"></span>Anthem / Elevance</div>
+      <div class="insurer-chip"><span class="insurer-dot"></span>Aetna (CVS)</div>
+      <div class="insurer-chip"><span class="insurer-dot"></span>Cigna</div>
+      <div class="insurer-chip"><span class="insurer-dot"></span>Humana</div>
+      <div class="insurer-chip"><span class="insurer-dot"></span>Kaiser Permanente</div>
+      <div class="insurer-chip"><span class="insurer-dot"></span>Blue Cross Blue Shield</div>
+      <div class="insurer-chip"><span class="insurer-dot"></span>MetLife</div>
+      <div class="insurer-chip"><span class="insurer-dot"></span>Prudential</div>
+      <div class="insurer-chip"><span class="insurer-dot"></span>Lincoln Financial</div>
+      <div class="insurer-chip"><span class="insurer-dot"></span>Sun Life</div>
+      <div class="insurer-chip"><span class="insurer-dot"></span>Principal Financial</div>
+      <div class="insurer-chip"><span class="insurer-dot"></span>Mutual of Omaha</div>
+      <div class="insurer-chip"><span class="insurer-dot"></span>Transamerica</div>
+      <div class="insurer-chip"><span class="insurer-dot"></span>Guardian Life</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-label">Customer Reviews</div>
+    <h2 class="section-h2">What our customers say</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"InsureEdge showed me 18 plans in seconds. Saved $220/month vs. what my old broker quoted. The comparison tool is brilliant — clear, honest, no pressure."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">PR</div>
+          <div>
+            <div class="reviewer-name">Priya R.</div>
+            <div class="reviewer-plan">Family Health Plan · Dallas, TX</div>
+            <div class="verified">✔ Verified Customer</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Bought a ₹1 Crore term plan at age 32 — process was seamless. Policy PDF arrived in my inbox 9 minutes after payment. Couldn't believe how easy it was."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">AM</div>
+          <div>
+            <div class="reviewer-name">Arjun M.</div>
+            <div class="reviewer-plan">Term Life Insurance · Chicago, IL</div>
+            <div class="verified">✔ Verified Customer</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"My mother needed senior citizen coverage and everywhere quoted crazy premiums. InsureEdge found a plan at half the price with better hospitalization coverage."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">SK</div>
+          <div>
+            <div class="reviewer-name">Sunita K.</div>
+            <div class="reviewer-plan">Senior Citizen Plan · Houston, TX</div>
+            <div class="verified">✔ Verified Customer</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <h2>Ready to compare & save?</h2>
+  <p>Join 1 crore+ customers who found better coverage at lower premiums through InsureEdge.</p>
+  <div class="cta-actions">
+    <button class="btn-white" onclick="document.getElementById('qform').scrollIntoView({behavior:'smooth'})">Compare Plans Free →</button>
+    <a href="tel:8446191033" style="text-decoration:none"><button class="btn-outline-white">📞 Call 844-619-1033</button></a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="logo-text footer-brand">Insure<span style="color:var(--orange)">Edge</span></div>
+      <p class="footer-desc">India-inspired insurance marketplace for the US market. Compare 50+ plans from top carriers in minutes. Licensed, transparent, customer-first.</p>
+      <div class="footer-contact">
+        <a href="tel:8446191033">📞 844-619-1033</a>
+        <a href="mailto:insureedge@gmail.com">✉️ insureedge@gmail.com</a>
+        <a href="#">📍 Mon–Fri 8am–8pm, Sat 9am–5pm</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Insurance</h4>
+      <ul>
+        <li><a href="#">Health Insurance</a></li>
+        <li><a href="#">Term Life</a></li>
+        <li><a href="#">Whole Life / ULIP</a></li>
+        <li><a href="#">Senior Citizen</a></li>
+        <li><a href="#">Critical Illness</a></li>
+        <li><a href="#">Travel Insurance</a></li>
+        <li><a href="#">Home Insurance</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Tools</h4>
+      <ul>
+        <li><a href="#">Premium Calculator</a></li>
+        <li><a href="#">Compare Plans</a></li>
+        <li><a href="#">Claim Status</a></li>
+        <li><a href="#">Renew Policy</a></li>
+        <li><a href="#">Health Card</a></li>
+        <li><a href="#">Find Hospital</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About InsureEdge</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Blog &amp; Guides</a></li>
+        <li><a href="#">Partner With Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 InsureEdge. All rights reserved. Licensed Insurance Broker.</span>
+    <div class="footer-badges">
+      <span class="badge">🔒 SSL Secured</span>
+      <span class="badge">🏅 IRDAI Licensed</span>
+      <span class="badge">⭐ 4.8/5 Rating</span>
+    </div>
+  </div>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal" onclick="handleBgClick(event)">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>Welcome to InsureEdge</h2>
+      <p>Access your policies, claims &amp; documents</p>
+      <button class="modal-close-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tabs">
+        <button class="modal-tab active" onclick="switchModalTab('login',this)">Sign In</button>
+        <button class="modal-tab" onclick="switchModalTab('register',this)">New User</button>
+      </div>
+      <div id="modal-panels">
+        <div class="login-panel active" id="loginPanel">
+          <div class="fg"><label>Mobile / Email</label><input type="text" id="loginId" placeholder="Enter mobile or email"/></div>
+          <div class="fg"><label>Password</label><input type="password" id="loginPwd" placeholder="••••••••"/></div>
+          <a href="#" class="modal-link">Forgot password?</a>
+          <button class="modal-submit" onclick="doLogin()">Sign In →</button>
+          <p class="modal-note">🔒 256-bit encrypted. Your data is safe.</p>
+        </div>
+        <div class="register-panel" id="registerPanel">
+          <div class="fg-row">
+            <div class="fg"><label>First Name</label><input type="text" placeholder="Jane"/></div>
+            <div class="fg"><label>Last Name</label><input type="text" placeholder="Smith"/></div>
+          </div>
+          <div class="fg"><label>Mobile Number</label><input type="tel" placeholder="(844) 619-1033"/></div>
+          <div class="fg"><label>Email</label><input type="email" placeholder="jane@email.com"/></div>
+          <div class="fg"><label>Policy Number (optional)</label><input type="text" placeholder="IE-XXXXXXXX"/></div>
+          <button class="modal-submit" onclick="doRegister()">Create Account →</button>
+          <p class="modal-note">🔒 256-bit encrypted. Your data is safe.</p>
+        </div>
+      </div>
+      <div class="modal-success" id="modalSuccess">
+        <div class="big-check">✅</div>
+        <h3>Signed in successfully!</h3>
+        <p>Redirecting to your dashboard...</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// PRODUCT TABS
+document.querySelectorAll('.prod-card').forEach(c=>{
+  c.addEventListener('click',e=>{
+    e.preventDefault();
+    document.querySelectorAll('.prod-card').forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');
+  });
+});
+
+// QUOTE FORM TABS
+function selectTab(btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function submitQuote(){
+  const lname=document.getElementById('q-lname').value.trim();
+  const email=document.getElementById('q-email').value.trim();
+  if(!lname||!email){alert('Please fill in your name and email to continue.');return;}
+  document.getElementById('quote-form-body').style.display='none';
+  document.getElementById('form-success').style.display='block';
+}
+
+// MODAL
+function openModal(){
+  document.getElementById('loginModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('loginModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+function handleBgClick(e){if(e.target===document.getElementById('loginModal'))closeModal();}
+function switchModalTab(tab,btn){
+  document.querySelectorAll('.modal-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('loginPanel').classList.toggle('active',tab==='login');
+  document.getElementById('registerPanel').classList.toggle('active',tab==='register');
+}
+function doLogin(){
+  const id=document.getElementById('loginId').value.trim();
+  const pwd=document.getElementById('loginPwd').value.trim();
+  if(!id||!pwd){alert('Please enter your credentials.');return;}
+  document.getElementById('modal-panels').style.display='none';
+  document.querySelector('.modal-tabs').style.display='none';
+  document.getElementById('modalSuccess').style.display='block';
+  setTimeout(()=>{closeModal();setTimeout(()=>{
+    document.getElementById('modal-panels').style.display='';
+    document.querySelector('.modal-tabs').style.display='';
+    document.getElementById('modalSuccess').style.display='none';
+  },400);},2200);
+}
+function doRegister(){
+  alert('Account request received! We\'ll verify and activate your account within 24 hours.');
+  closeModal();
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}
+  });
+});
+</script>
+</body>
+</html>
